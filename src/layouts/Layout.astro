@@ -3,6 +3,9 @@ const { title } = Astro.props;
 
 import '../styles/global.css';
 
+// set PUBLIC_DISABLE_PRISM=1 to disable client-side Prism fallback
+const disablePrism = import.meta.env.PUBLIC_DISABLE_PRISM === '1' || import.meta.env.PUBLIC_DISABLE_PRISM === 'true';
+
 ---
 
 <!DOCTYPE html>
@@ -12,53 +15,57 @@ import '../styles/global.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <!-- Prism for client-side code highlighting fallback -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    <!-- Prism for client-side code highlighting fallback (disabled when PUBLIC_DISABLE_PRISM=1) -->
+    { !disablePrism && (
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+    ) }
   </head>
   <body class="bg-background">
-    <script>
-      (function () {
-        function convert() {
-          try {
-            var pres = document.querySelectorAll('pre[data-language]');
-            pres.forEach(function (pre) {
-              var lang = pre.getAttribute('data-language') || 'none';
-              var code = document.createElement('code');
-              code.className = 'language-' + lang;
-              code.textContent = pre.textContent || '';
-              var wrapper = document.createElement('pre');
-              wrapper.appendChild(code);
-              pre.parentNode && pre.parentNode.replaceChild(wrapper, pre);
-            });
-          } catch (e) {
-            // noop
-          }
-        }
-
-        function loadPrismAndHighlight() {
-          var s = document.createElement('script');
-          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js';
-          s.async = true;
-          s.onload = function () {
-            convert();
+    { !disablePrism && (
+      <script>
+        (function () {
+          function convert() {
             try {
-              (window as any).Prism && (window as any).Prism.highlightAll();
-            } catch (e) {}
-          };
-          s.onerror = function () {
-            // still try conversion without Prism
-            convert();
-          };
-          document.head.appendChild(s);
-        }
+              var pres = document.querySelectorAll('pre[data-language]');
+              pres.forEach(function (pre) {
+                var lang = pre.getAttribute('data-language') || 'none';
+                var code = document.createElement('code');
+                code.className = 'language-' + lang;
+                code.textContent = pre.textContent || '';
+                var wrapper = document.createElement('pre');
+                wrapper.appendChild(code);
+                pre.parentNode && pre.parentNode.replaceChild(wrapper, pre);
+              });
+            } catch (e) {
+              // noop
+            }
+          }
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', loadPrismAndHighlight);
-        } else {
-          loadPrismAndHighlight();
-        }
-      })();
-    </script>
+          function loadPrismAndHighlight() {
+            var s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js';
+            s.async = true;
+            s.onload = function () {
+              convert();
+              try {
+                (window as any).Prism && (window as any).Prism.highlightAll();
+              } catch (e) {}
+            };
+            s.onerror = function () {
+              // still try conversion without Prism
+              convert();
+            };
+            document.head.appendChild(s);
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadPrismAndHighlight);
+          } else {
+            loadPrismAndHighlight();
+          }
+        })();
+      </script>
+    ) }
     <slot />
   </body>
 </html>

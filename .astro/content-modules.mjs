@@ -1,0 +1,8 @@
+
+export default new Map([
+["src/content/articles/newest-test-for-highlighting.mdoc", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Farticles%2Fnewest-test-for-highlighting.mdoc&astroContentModuleFlag=true")],
+["src/content/articles/revolutionizing-cnc-relief-milling-with-marigold.mdoc", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Farticles%2Frevolutionizing-cnc-relief-milling-with-marigold.mdoc&astroContentModuleFlag=true")],
+["src/content/articles/the-definitive-guide-to-headless-cms-for-astro-projects.mdoc", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Farticles%2Fthe-definitive-guide-to-headless-cms-for-astro-projects.mdoc&astroContentModuleFlag=true")],
+["src/content/articles/the-modern-frontend-landscape-what-developers-need-to-know-about-the-latest.mdoc", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Farticles%2Fthe-modern-frontend-landscape-what-developers-need-to-know-about-the-latest.mdoc&astroContentModuleFlag=true")],
+["src/content/articles/workflow-with-zoe-depth-and-blender.mdoc", () => import("astro:content-layer-deferred-module?astro%3Acontent-layer-deferred-module=&fileName=src%2Fcontent%2Farticles%2Fworkflow-with-zoe-depth-and-blender.mdoc&astroContentModuleFlag=true")]]);
+		

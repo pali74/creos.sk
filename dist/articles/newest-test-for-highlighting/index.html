@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="sk"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>newest test for highlighting</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><!-- Prism for client-side code highlighting fallback (disabled when PUBLIC_DISABLE_PRISM=1) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"><link rel="stylesheet" href="/_astro/_slug_.XvqLqelR.css"></head> <body class="bg-background"> <script type="module">(function(){function a(){try{var e=document.querySelectorAll("pre[data-language]");e.forEach(function(t){var d=t.getAttribute("data-language")||"none",n=document.createElement("code");n.className="language-"+d,n.textContent=t.textContent||"";var c=document.createElement("pre");c.appendChild(n),t.parentNode&&t.parentNode.replaceChild(c,t)})}catch{}}function o(){var e=document.createElement("script");e.src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js",e.async=!0,e.onload=function(){a();try{window.Prism&&window.Prism.highlightAll()}catch{}},e.onerror=function(){a()},document.head.appendChild(e)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()})();</script>  <nav class="bg-dark border-b border-border py-4"> <div class="max-w-3xl mx-auto px-4 flex justify-between items-center"> <a href="/" class="text-lg font-bold text-link hover:text-linkh"> <svg class="w-16 sm:w-16 h-8 sm:h-8" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg"></svg> </a> <div class="space-x-4"> <a href="/" class="text-link hover:text-linkh"><i class="fa-solid fa-house-user"></i> Home</a> <a href="/gallery" class="text-link hover:text-linkh"><i class="fa-regular fa-images"></i> Gallery</a> <a href="/articles" class="text-link hover:text-linkh"><i class="fa-regular fa-newspaper"></i> Articles</a> <a href="/contact" class="text-link hover:text-linkh"><i class="fa-solid fa-address-card"></i> Contact</a> </div> </div> </nav> <main class="max-w-3xl mx-auto px-4 py-16"> <h1 class="text-2xl font-bold mb-4"><i class="fa-regular fa-bookmark text-primary"></i> newest test for highlighting</h1> <p class="text-sm text-date mb-4"><i class="fa-regular fa-clock"></i> 10/22/2025 <i class="fa-regular fa-at"></i> Pavol Petras, CREOS</p> <img src="/images/newest-test-for-highlighting/coverImage.jpg" alt="newest test for highlighting"> <div class="prose"> <article><p>test</p><p>here is some code input</p><pre data-language="sh">code block for some testing 
+</pre><pre data-language="js">import { defineConfig } from &#39;astro/config&#39;;
+import react from &#39;@astrojs/react&#39;;
+import markdoc from &#39;@astrojs/markdoc&#39;;
+import tailwindcss from &#39;@tailwindcss/vite&#39;;
+
+let integrations = [react(), markdoc()];
+
+if (process.env.NODE_ENV === &#39;development&#39;) {
+  // dynamický import Keystatic len v dev
+  const keystatic = await import(&#39;@keystatic/astro&#39;);
+  integrations.push(keystatic.default());
+}
+
+export default defineConfig({
+  integrations,
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  output: &#39;static&#39;, // čistý statický build
+});
+
+</pre></article> </div> </main> <footer class="bg-dark border-t border-border py-8 text-center"> <div class="max-w-3xl mx-auto px-4"> <p class="text-xs "> <i class="fa-regular fa-copyright text-link"></i><span class=" text-link"> 2013-2025 Creos.sk - All rights reserved.</span> <a href="/contact" class="text-link hover:text-primary hover:underline">Legal Information (Impressum)</a> </p> </div> </footer>  </body></html>

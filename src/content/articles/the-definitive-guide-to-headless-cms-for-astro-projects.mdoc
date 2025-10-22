@@ -1,13 +1,13 @@
 ---
 title: The Definitive Guide to Headless CMS for Astro Projects
 publishedDate: 2025-10-20
+published: true
 coverImage: /images/the-definitive-guide-to-headless-cms-for-astro-projects/coverImage.jpg
 description: >
   Astro is a go-to framework for building fast, modern websites, but to unlock
   dynamic, scalable projects, you need a Headless CMS. This guide helps you
   choose and integrate the best Headless CMS for your Astro project, whether
   you’re a developer, marketer, or managing a corporate site. 
-published: true
 ---
 Astro is a go-to framework for building fast, modern websites, but to unlock dynamic, scalable projects, you need a Headless CMS. This guide helps you choose and integrate the best Headless CMS for your Astro project, whether you’re a developer, marketer, or managing a corporate site.
 
@@ -90,13 +90,13 @@ Here’s a quick comparison of the top CMS options for Astro projects in 2025:
 
 Install:
 
-```bash
+```shell
 npx astro add sanity
 ```
 
 Fetch and render data:
 
-```astro
+```js
 ---
 import { useSanityClient } from 'astro-sanity';
 
@@ -110,6 +110,7 @@ const posts = await useSanityClient().fetch(`*[_type == "post"]{title, slug}`);
     </a>
   ))}
 </main>
+
 ```
 
 **Summary**: Sanity shines for developers with its GROQ power and Astro integration.
@@ -135,7 +136,7 @@ npm install storyblok-js-client
 
 Fetch and render:
 
-```astro
+```js
 ---
 import { storyblokApi } from '../lib/storyblok';
 const { slug } = Astro.params;
@@ -169,7 +170,7 @@ const story = data.story;
 
 Set up Strapi, define content types, and fetch data:
 
-```astro
+```js
 ---
 const STRAPI_URL = import.meta.env.STRAPI_URL;
 const response = await fetch(`${STRAPI_URL}/api/articles?populate=*`);
