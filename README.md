@@ -1,5 +1,7 @@
 # Creos website - Astro, Tailwind CSS, Keystatic
 
+A strictly SSG website built with Astro, using Tailwind CSS for responsive styling, React for dynamic components, Markdoc for rich content, and Keystatic as a lightweight CMS. Ideal for blogs or informational sites.
+
 ## Basic installation
 
 ```sh
