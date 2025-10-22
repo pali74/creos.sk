@@ -88,9 +88,6 @@ export default defineConfig({
 });
 ```
 
-
-
-
 Create a file called keystatic.config.ts in the root of the project and add the following code to define both your storage
  type (local) and a single content collection (posts):                                                                    
 ```js
