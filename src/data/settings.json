@@ -1,0 +1,21 @@
+{
+  "title": "Creos.sk",
+  "description": "Welcome to my website",
+  "author": {
+    "name": "Pavol Petras, CREOS",
+    "email": "creos.eshop@gmail.com"
+  },
+  "colors": {
+    "primary": "#34c759",
+    "secondary": "#34c759",
+    "background": "#f5f5f5",
+    "text": "#333333",
+    "link": "#007bff",
+    "linkHover": "#0056b3",
+    "heroBg1": "#ff6b6b",
+    "heroBg2": "#4ecdc4",
+    "heroBg3": "#45b7d1",
+    "heroBg4": "#96ceb4"
+  },
+  "logo2": "logo2.png"
+}

@@ -1,16 +1,68 @@
 ---
+import "../styles/global.css";
 
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ArticleList from '../components/ArticleList.astro';
+import MyLogo from '../images/CREOS-logo.svg';
+
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getSingleton } from '../lib/keystatic';
+
+type Article = CollectionEntry<'articles'>;
+
+const homepageData = await getSingleton<any>('homepage');
+if (!homepageData) {
+  throw new Error('Homepage singleton not found!');
+}
+
+// Mirror the shape previously expected from astro:content (object with `data`)
+const homepage = { data: homepageData };
+
+
+const articles = await getCollection('articles');
+
+const publishedArticles = articles
+  .filter((a: Article) => a.data.published)
+  .sort((a: Article, b: Article) =>
+    new Date(b.data.publishedDate).getTime() - new Date(a.data.publishedDate).getTime()
+  )
+  .slice(0, Number(homepage.data.articlesSection?.showCount ?? 3));
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+
+<Layout title="Creos.sk">
+  <Navbar />
+  <main class="min-h-screen bg-background text-text">
+    <div class="flex flex-col justify-center items-center h-96 sm:h-auto sm:p-18 bg-hero">
+      <svg class="w-64 sm:w-52 h-64 sm:h-52 mb-4" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <MyLogo />
+      </svg>
+
+      <div class="text-center max-w-lg mx-auto">
+        <p class="text-xs font-light opacity-80">
+          Timeless form, lasting legacy.
+        </p>
+      </div>
+    </div>
+
+    <!-- Latest articles section -->
+    <section class="max-w-3xl mx-auto px-4 py-4">
+      <h2 class="text-lg font-light mb-4">
+        <i class="fa-regular fa-newspaper"></i> {homepage.data.articlesSection.title} 
+      </h2>
+      <ArticleList limit={homepage.data.articlesSection.showCount} /> {/* Limit to 3 latest articles */}
+    </section>
+
+    <!-- Contact section -->
+    <section class="flex justify-center items-center h-48 sm:h-auto p-10 bg-hero">
+      <p class="text-muted">
+        <i class="fa-solid fa-address-card"></i> For inquiries or custom orders, please contact us at <a href="mailto:creos.eshop@gmail.com" class="text-primary hover:underline">creos.eshop@gmail.com</a>.
+      </p>
+    </section>
+
+    <Footer />
+  </main>
+</Layout>

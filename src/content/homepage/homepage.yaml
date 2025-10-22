@@ -1,0 +1,8 @@
+hero:
+  ctaLeft: {}
+  ctaRight: {}
+  paragraphs: []
+featuresSection: []
+articlesSection:
+  title: Last articles
+  showCount: 2

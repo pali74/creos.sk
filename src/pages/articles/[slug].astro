@@ -1,0 +1,106 @@
+---
+import '../../styles/global.css';
+
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import settings from '../../data/settings.json';
+
+import { getCollection, getEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+type Article = CollectionEntry<'articles'>;
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article: Article) => ({
+    params: { slug: (article as any).slug ?? article.id }
+  }));
+}
+
+const { slug } = Astro.params;
+const article = await getEntry('articles', slug);
+
+if (!article) {
+  throw new Error(`Article with slug "${slug}" not found.`);
+}
+
+const rendered = (article as any).render ? await (article as any).render() : (article as any).rendered;
+const { Content } = rendered as any;
+import CodeBlock from '../../components/CodeBlock.astro';
+import { highlight } from '../../lib/highlight';
+import fs from 'fs/promises';
+import path from 'path';
+
+// Try to force-render the original Markdoc source (if available) to HTML,
+// then post-process any <pre data-language="..."> blocks with Shiki.
+let processedHtml: string | null = null;
+
+async function postProcessHtml(raw: string) {
+  const preRe = /<pre\s+data-language="([^\"]*)">([\s\S]*?)<\/pre>/g;
+  const decodeEntities = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+  const parts: Array<any> = [];
+  let lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = preRe.exec(raw))) {
+    parts.push(raw.slice(lastIndex, m.index));
+    const lang = m[1] || 'text';
+    const inner = decodeEntities(m[2] || '');
+    parts.push({ lang, code: inner });
+    lastIndex = preRe.lastIndex;
+  }
+  parts.push(raw.slice(lastIndex));
+
+  let out = '';
+  for (const p of parts) {
+    if (typeof p === 'string') out += p;
+    else {
+      const highlighted = await highlight(p.code, p.lang || 'text');
+      out += highlighted;
+    }
+  }
+  return out;
+}
+
+// 1) Try to read the original source file and render with Markdoc.
+try {
+  if ((article as any).filePath) {
+    const filePath = path.isAbsolute((article as any).filePath)
+      ? (article as any).filePath
+      : path.join(process.cwd(), (article as any).filePath);
+    const source = await fs.readFile(filePath, 'utf8');
+    // dynamically import Markdoc to avoid ESM/CJS issues
+    const Markdoc = await import('@markdoc/markdoc');
+    const ast = Markdoc.parse(source);
+    const transformed = Markdoc.transform(ast);
+  const html = Markdoc.renderers.html(transformed);
+    processedHtml = await postProcessHtml(String(html));
+  }
+} catch (err) {
+  // fallback: if we can't render the source, try post-processing rendered.html
+  try {
+    if ((rendered as any).html) {
+      processedHtml = await postProcessHtml((rendered as any).html as string);
+    }
+  } catch (e) {
+    // give up — processedHtml remains null and we'll use Content mapping fallback
+  }
+}
+---
+
+<Layout title={article.data.title}>
+  <Navbar />
+  <main class="max-w-3xl mx-auto px-4 py-16">
+    <h1 class="text-2xl font-bold mb-4"><i class="fa-regular fa-bookmark text-primary"></i> {article.data.title}</a></h1>
+      <p class="text-sm text-date mb-4"><i class="fa-regular fa-clock"></i> {new Date(article.data.publishedDate).toLocaleDateString()} <i class="fa-regular fa-at"></i> {settings.author.name}</p>
+      <img src={article.data.coverImage} alt={article.data.title} />
+    <div class="prose">
+      {processedHtml ? (
+        <div set:html={processedHtml} />
+      ) : (
+        <Content components={{ code: CodeBlock, fence: CodeBlock, pre: CodeBlock, CodeBlock }} />
+      )}
+    </div>
+  </main>
+  <Footer />
+</Layout>

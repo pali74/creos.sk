@@ -1,0 +1,56 @@
+---
+
+import settings from '../data/settings.json';
+
+interface Props {
+  limit?: number; // Optional prop to limit the number of articles displayed
+}
+
+const { limit } = Astro.props; // Get the limit prop
+
+import { getCollection } from 'astro:content';
+const articles = await getCollection('articles');
+
+// Sort articles from newest to oldest
+const sortedArticles = Object.values(articles.filter(article => article.data.published === true))
+  .sort((a, b) => new Date(b.data.publishedDate).getTime() - new Date(a.data.publishedDate).getTime())
+  .slice(0, limit ?? undefined); // Use limit if provided, otherwise show all articles
+
+---
+
+<div class="space-y-8">
+  {sortedArticles.map((article: Article) => (
+    <article class="bg-background px-4 pb-4 pt-1 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+      <h2 class="text-lg font-semibold">
+        <i class="fa-regular fa-bookmark text-primary"></i>
+        <a href={`/articles/${article.slug}`} class="text-text hover:underline">
+          {article.data.title}
+        </a>
+      </h2>
+
+      <p class="text-muted mt-2 mb-2">
+        {article.data.description}
+        <a href={`/articles/${article.slug}`} class="text-primary font-semibold">  Read more</a>
+      </p>
+
+      <p class="text-sm text-date mt-1">
+        <i class="fa-regular fa-clock"></i>
+        {new Date(article.data.publishedDate).toLocaleDateString('en-EN')} {/* Changed to en-US for English date format */}
+        {settings.author.name && (
+          <span>
+            {' '}
+            <i class="fa-regular fa-at"></i> {settings.author.name}
+          </span>
+        )}
+      </p>
+
+      {article.data.tags && (
+        <div class="flex gap-2 mt-2">
+          {article.data.tags.map((tag) => (
+            <span class="text-sm text-primary bg-primary/10 px-2 py-1 rounded">{tag}</span>
+          ))}
+        </div>
+      )}
+    </article>
+  ))}
+</div>

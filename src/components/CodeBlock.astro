@@ -1,0 +1,17 @@
+---
+import { highlight } from '../lib/highlight';
+const props: any = Astro.props || {};
+
+// Markdoc/MD renderers may pass different prop names for fenced code blocks.
+const codeContent: string =
+  props.code ?? props.content ?? (props.children && String(props.children)) ?? '';
+const lang: string = props.lang ?? props.language ?? props.infoString ?? 'text';
+
+let html = '';
+if (codeContent) {
+  html = await highlight(String(codeContent), String(lang));
+}
+
+---
+
+<div class="code-block" set:html={html} />

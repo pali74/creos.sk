@@ -1,0 +1,37 @@
+---
+import settings from '../../data/settings.json';
+
+import Layout from '../../layouts/Layout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import MyLogoWhite from '../../images/CREOS-logo-white.svg';
+
+import { getCollection } from 'astro:content';
+const articles = await getCollection('articles');
+
+---
+<Layout title="Articles">
+  <Navbar />
+  <main class="min-h-screen bg-background text-text">
+
+    <div class="flex flex-col justify-center items-center h-96 sm:h-auto sm:p-18 bg-primary">
+      <svg class="w-64 sm:w-52 h-64 sm:h-52 mb-4" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <MyLogoWhite />
+      </svg>
+
+      <div class="text-center max-w-lg mx-auto text-link">
+        <p class="text-lg font-light opacity-80">Behind the form.</p>
+        <p class="text-sm font-light opacity-50">Thoughts on craftsmanship,</p>
+        <p class="text-sm font-light opacity-50">design, and process.
+        </p>
+      </div>
+    </div>
+
+    <section class="max-w-3xl mx-auto px-4 py-4">
+      <h2 class="text-lg font-light mb-4"><i class="fa-regular fa-newspaper"></i> All articles</h2>
+      <ArticleList />
+    </section>
+    <Footer />
+  </main>
+</Layout>

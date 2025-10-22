@@ -1,0 +1,127 @@
+---
+import "../styles/global.css";
+
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import MyLogoWhite from '../images/CREOS-logo-white.svg';
+
+import { reader } from '../keystatic/reader';
+
+// Read the `contact` singleton from the project's Keystatic reader
+const contactData = await reader.singletons.contact.read();
+
+if (!contactData) {
+  throw new Error('Contact singleton not found!');
+}
+
+const c = contactData;
+const legacy: any = c; // for optional legacy top-level fields not typed
+---
+
+<Layout title="Creos.sk">
+  <Navbar />
+  <main class="min-h-screen bg-background text-text">
+    <div class="flex flex-col justify-center items-center h-96 sm:h-auto sm:p-18 bg-dark2">
+      <svg class="w-64 sm:w-52 h-64 sm:h-52 mb-4" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <MyLogoWhite />
+      </svg>
+
+      <div class="text-center max-w-lg mx-auto text-link">
+        {c.heading && <p class="text-lg font-light opacity-80">{c.heading}</p>}
+        {c.subheading && <p class="text-sm font-light opacity-50">{c.subheading}</p>}
+      </div>
+    </div>
+
+
+    <section class="max-w-2xl mx-auto px-4 py-10">
+
+      <table class="w-full text-sm">
+        <tbody>
+          {c.companyName && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.companyName ?? 'Company name:'}</td>
+              <td class="py-1">{c.companyName}</td>
+            </tr>
+          )}
+
+          {c.address && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.address ?? 'Registered address:'}</td>
+              <td class="py-1">{c.address}</td>
+            </tr>
+          )}
+
+          {c.ico && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.ico ?? 'IČO:'}</td>
+              <td class="py-1">{c.ico}</td>
+            </tr>
+          )}
+
+          {c.dic && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.dic ?? 'DIČ / VAT ID:'}</td>
+              <td class="py-1">{c.dic}</td>
+            </tr>
+          )}
+
+          {legacy.ic_dph && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{(c.labels as any)?.ic_dph ?? 'IČ DPH:'}</td>
+              <td class="py-1">{legacy.ic_dph}</td>
+            </tr>
+          )}
+
+          {c.email && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.email ?? 'Email:'}</td>
+              <td class="py-1">
+                <a href={`mailto:${c.email}`} class="text-blue-600 hover:underline">{c.email}</a>
+              </td>
+            </tr>
+          )}
+
+          {c.web && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.web ?? 'Web:'}</td>
+              <td class="py-1">
+                <a href={c.web} class="text-blue-600 hover:underline">{c.web}</a>
+              </td>
+            </tr>
+          )}
+
+          {c.phone && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.phone ?? 'Phone:'}</td>
+              <td class="py-1">{c.phone}</td>
+            </tr>
+          )}
+
+          {c.linktree && (
+            <tr>
+              <td class="py-1 pr-4 font-semibold text-right">{c.labels?.linktree ?? 'Linktree:'}</td>
+              <td class="py-1">
+                <a href={c.linktree} class="text-blue-600 hover:underline">{c.linktree}</a>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+
+      {c.registryNote && <p class="text-xs pt-4">{c.registryNote}</p>}
+
+      {(c.gdprEn || c.gdprSk) && (
+        <>
+          <h4 class="text-md font-semibold mt-6 mb-2">
+            <i class="fa-solid fa-database"></i> {c.labels?.gdprEn ?? 'Data Protection and Privacy'}
+          </h4>
+          {c.gdprEn && <p class="text-xs mb-2">{c.gdprEn}</p>}
+          {c.gdprSk && <p class="text-xs">{c.gdprSk}</p>}
+        </>
+      )}
+    </section>
+
+    <Footer />
+  </main>
+</Layout>
